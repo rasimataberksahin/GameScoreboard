@@ -1,0 +1,12 @@
+﻿@model NewScoreViewModel
+
+<h2>Add Score</h2>
+
+<form asp-controller="Home" asp-action="NewScore" method="post">
+    <div class="form-group">
+        <label asp-for="Score">Score: </label>
+        <input asp-for="Score" class="form-control" />
+        <span asp-validation-for="Score"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

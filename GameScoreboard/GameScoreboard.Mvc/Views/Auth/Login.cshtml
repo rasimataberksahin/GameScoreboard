@@ -1,0 +1,90 @@
+﻿@model LoginViewModel
+@* 
+NOT:
+Bu view LoginViewModel ile çalışıyor.
+Yani sayfada kullanılan form alanları LoginViewModel içindeki property'lerle eşleşecek.
+Model binding bu sayede çalışır.
+*@
+
+<h2>Login</h2>
+
+<div class="container">
+
+    @* 
+    NOT:
+    asp-controller="Auth"
+    asp-action="Login"
+
+    Bu form submit edildiğinde:
+    POST /Auth/Login endpointine gider.
+
+    MVC routing bunu AuthController içindeki
+    [HttpPost] Login action'ına yönlendirir.
+    *@
+
+    <form asp-controller="Auth" asp-action="Login" method="post">
+
+        <div class="form-group">
+
+            @* 
+            NOT:
+            asp-for="Nickname"
+
+            Bu Tag Helper şunları otomatik üretir:
+            - label'ın "for" attribute'u
+            - input'un name ve id'si
+
+            Böylece MVC Model Binding
+            LoginViewModel.Nickname alanına otomatik bağlanır.
+            *@
+            <label asp-for="Nickname">Nickname:</label>
+
+            @* 
+            NOT:
+            asp-for sayesinde input name="Nickname" olur.
+            Form submit edildiğinde bu değer model'e gider.
+            *@
+            <input asp-for="Nickname" class="form-control" />
+
+            @* 
+            NOT:
+            Bu alan validation mesajlarını gösterir.
+
+            LoginViewModel içinde:
+            [Required]
+            [MinLength]
+            gibi attribute'lar varsa hata mesajları burada çıkar.
+            *@
+            <span asp-validation-for="Nickname"></span>
+
+        </div>
+
+        <div class="form-group">
+
+            @* 
+            NOT:
+            Password alanı da aynı mantıkla çalışır.
+            asp-for → modeldeki Password property ile bağlanır.
+            *@
+            <label asp-for="Password">Password:</label>
+
+            <input asp-for="Password" class="form-control" />
+
+            @* 
+            NOT:
+            Model validation hataları burada görünür.
+            Örneğin password boş gelirse.
+            *@
+            <span asp-validation-for="Password"></span>
+
+        </div>
+
+        @* 
+        NOT:
+        Button'a basıldığında form POST edilir.
+        Action: AuthController.Login (POST)
+        *@
+        <button type="submit" class="btn btn-primary">Login</button>
+
+    </form>
+</div>

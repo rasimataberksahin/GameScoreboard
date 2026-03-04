@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GameScoreboard.Data/GameScoreboard.Data.csproj" />
+  <Project Path="GameScoreboard.Mvc/GameScoreboard.Mvc.csproj" />
+</Solution>
